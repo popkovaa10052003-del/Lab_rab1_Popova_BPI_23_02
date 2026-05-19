@@ -1,0 +1,45 @@
+﻿<Window x:Class="Lab_rab1_Popova_BPI_23_02.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Лабораторная работа №1. Часть 1" Height="400" Width="500">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Фамилия -->
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Фамилия:" VerticalAlignment="Center"/>
+        <TextBox Grid.Row="0" Grid.Column="1" Name="LastNameTextBox" Margin="5" Height="25"/>
+
+        <!-- Оклад -->
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Оклад:" VerticalAlignment="Center"/>
+        <TextBox Grid.Row="1" Grid.Column="1" Name="SalaryTextBox" Margin="5" Height="25"
+                 PreviewTextInput="SalaryTextBox_PreviewTextInput"/>
+
+        <!-- Дата рождения -->
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Дата рождения:" VerticalAlignment="Center"/>
+        <DatePicker Grid.Row="2" Grid.Column="1" Name="BirthDatePicker" Margin="5" Height="25"/>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal"
+                   HorizontalAlignment="Center" Margin="0,10">
+            <Button Content="Рассчитать возраст" Margin="5" Padding="10,5"
+                    Click="CalculateAgeButton_Click"/>
+            <Button Content="Дни до 50 лет" Margin="5" Padding="10,5"
+            Click="DaysTo50Button_Click"/>
+        </StackPanel>
+
+        <!-- Результат -->
+        <TextBlock Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Name="ResultTextBlock"
+                   FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Top"
+                   TextWrapping="Wrap"/>
+    </Grid>
+</Window>
